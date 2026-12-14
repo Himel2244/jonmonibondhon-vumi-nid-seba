@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.login-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 350px;
+  box-shadow: 0 2px 12px #0002;
+}
+h2 { text-align: center; color: #087b50; }
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  box-sizing: border-box;
+}
+button {
+  background: #087b50;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-size: 16px;
+}
+#message { text-align: center; color: #c00; }
+</style>
+</head>
+<body>
+<div class="login-box">
+  <h2>Admin Login</h2>
+  <input type="email" id="email" placeholder="Admin Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">লগইন করুন</button>
+  <p id="message"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://ihbgbthciuigbjagrmbb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DC4_PoFkyaZtWCrwlt4RBQ_Q8cU2kLc";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.textContent = "ইমেইল ও পাসওয়ার্ড লিখুন।";
+    return;
+  }
+
+  message.textContent = "লগইন হচ্ছে...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "লগইন হয়নি: " + error.message;
+    return;
+  }
+
+  message.style.color = "green";
+  message.textContent = "লগইন সফল হয়েছে!";
+}
+</script>
+</body>
+</html>
