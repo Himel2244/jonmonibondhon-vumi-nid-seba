@@ -18,11 +18,19 @@ body {
   background: #f4f7f6;
   color: #222;
 }
-<div style="text-align:right;padding:10px 15px;background:#075b40;">
-  <a href="admin.html" style="color:white;text-decoration:none;font-weight:bold;">
-    Admin Login
-  </a>
-</div>
+
+.admin-bar {
+  text-align: right;
+  padding: 12px 20px;
+  background: #075b40;
+}
+
+.admin-bar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
 header {
   background: #087b50;
   color: white;
@@ -33,11 +41,7 @@ header {
 header h1 {
   font-size: 24px;
 }
-<div style="text-align:right;padding:10px 15px;background:#075b40;">
-  <a href="admin.html" style="color:white;text-decoration:none;font-weight:bold;">
-    Admin Login
-  </a>
-</div>
+
 nav {
   background: #075b40;
   padding: 15px;
@@ -58,6 +62,15 @@ nav a {
 
 .hero h2 {
   color: #087b50;
+}
+
+.hero a {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #087b50;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
 }
 
 .container {
@@ -102,54 +115,69 @@ footer {
   padding: 25px;
   margin-top: 35px;
 }
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 6px;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<div class="admin-bar">
+  <a href="admin.html">Admin Login</a>
+</div>
+
 <header>
-<h1>Jonmonibondhon Vumi NID Seba</h1>
-<p>আপনার বিশ্বস্ত অনলাইন সেবা কেন্দ্র</p>
+  <h1>Jonmonibondhon Vumi NID Seba</h1>
+  <p>আপনার বিশ্বস্ত অনলাইন সেবা কেন্দ্র</p>
 </header>
 
 <nav>
-<a href="#home">হোম</a>
-<a href="#services">সেবাসমূহ</a>
-<a href="#about">আমাদের সম্পর্কে</a>
-<a href="#contact">যোগাযোগ</a>
+  <a href="#home">হোম</a>
+  <a href="#services">সেবাসমূহ</a>
+  <a href="#about">আমাদের সম্পর্কে</a>
+  <a href="#contact">যোগাযোগ</a>
 </nav>
 
 <section class="hero" id="home">
-<h2>অনলাইন সেবা এখন আপনার হাতেই</h2>
-<p>জন্ম নিবন্ধন, জাতীয় পরিচয়পত্র ও ভূমি সেবা সহজেই গ্রহণ করুন।</p>
-<a href="#services">সেবাসমূহ দেখুন</a>
+  <h2>অনলাইন সেবা এখন আপনার হাতেই</h2>
+  <p>জন্ম নিবন্ধন, জাতীয় পরিচয়পত্র ও ভূমি সেবা সহজেই গ্রহণ করুন।</p>
+  <a href="#services">সেবাসমূহ দেখুন</a>
 </section>
 
 <div class="container">
 
-<h2 class="section-title" id="services">
-আমাদের সেবাসমূহ
-</h2>
+  <h2 class="section-title" id="services">
+    আমাদের সেবাসমূহ
+  </h2>
 
-<div id="serviceList" class="services">
-<p>সার্ভিস লোড হচ্ছে...</p>
-</div>
+  <div id="serviceList" class="services">
+    <p>সার্ভিস লোড হচ্ছে...</p>
+  </div>
 
-<section id="about">
-<h2>আমাদের সম্পর্কে</h2>
-<p>বিভিন্ন অনলাইন সেবা ও আবেদন সংক্রান্ত সহায়তার জন্য আমাদের প্ল্যাটফর্ম।</p>
-</section>
+  <section id="about">
+    <h2>আমাদের সম্পর্কে</h2>
+    <p>বিভিন্ন অনলাইন সেবা ও আবেদন সংক্রান্ত সহায়তার জন্য আমাদের প্ল্যাটফর্ম।</p>
+  </section>
 
-<section id="contact">
-<h2>যোগাযোগ</h2>
-<p>সেবা গ্রহণের জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p>
-</section>
+  <section id="contact">
+    <h2>যোগাযোগ</h2>
+    <p>সেবা গ্রহণের জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p>
+  </section>
 
 </div>
 
 <footer>
-<p>© 2026 JonmonibondhonVuminidseba.com</p>
-<p>সকল স্বত্ব সংরক্ষিত</p>
+  <p>© 2026 JonmonibondhonVuminidseba.com</p>
+  <p>সকল স্বত্ব সংরক্ষিত</p>
 </footer>
 
 <script>
@@ -179,10 +207,7 @@ async function loadServices() {
       .eq("is_active", true)
       .order("id", { ascending: true });
 
-    if (error) {
-      console.error("Supabase Error:", error);
-      throw error;
-    }
+    if (error) throw error;
 
     list.innerHTML = "";
 
@@ -200,11 +225,12 @@ async function loadServices() {
       title.textContent = service.name;
 
       const desc = document.createElement("p");
-      desc.textContent = service.description || "বিস্তারিত জানতে যোগাযোগ করুন।";
-
-      const price = document.createElement("div");
+      desc.textContent = service.description ||
+        "বিস্তারিত জানতে যোগাযোগ করুন।";
+const price = document.createElement("div");
       price.className = "price";
-      price.textContent = "মূল্য: ৳" + Number(service.price || 0).toLocaleString("bn-BD");
+      price.textContent = "মূল্য: ৳" +
+        Number(service.price || 0).toLocaleString("bn-BD");
 
       card.append(title, desc, price);
       list.appendChild(card);
@@ -215,7 +241,8 @@ async function loadServices() {
 
     console.error("Service Loading Error:", error);
 
-    list.textContent = "সমস্যা: " + (error.message || "সার্ভিস লোড করা যাচ্ছে না।");
+    list.textContent = "সমস্যা: " +
+      (error.message || "সার্ভিস লোড করা যাচ্ছে না।");
 
   }
 }
