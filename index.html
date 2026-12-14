@@ -167,7 +167,11 @@ async function loadServices() {
       .eq("is_active", true)
       .order("id", { ascending: true });
 
-    if (error) throw error;
+   if (error) {
+  console.error("Supabase Error:", error);
+  list.textContent = "সমস্যা: " + error.message;
+  return;
+}
 
     list.innerHTML = "";
 
