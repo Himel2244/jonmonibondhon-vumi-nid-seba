@@ -1,0 +1,212 @@
+index.html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonmonibondhon Vumi NID Seba</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7f6;
+  color: #222;
+}
+
+header {
+  background: #087b50;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+nav {
+  background: #075b40;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: #e0f5e9;
+}
+
+.hero h2 {
+  color: #087b50;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+.section-title {
+  text-align: center;
+  color: #087b50;
+  margin: 30px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #0001;
+}
+
+.card h3 {
+  color: #087b50;
+}
+
+.price {
+  font-size: 20px;
+  color: #e07800;
+  font-weight: bold;
+}
+
+footer {
+  background: #075b40;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Jonmonibondhon Vumi NID Seba</h1>
+<p>আপনার বিশ্বস্ত অনলাইন সেবা কেন্দ্র</p>
+</header>
+
+<nav>
+<a href="#home">হোম</a>
+<a href="#services">সেবাসমূহ</a>
+<a href="#about">আমাদের সম্পর্কে</a>
+<a href="#contact">যোগাযোগ</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>অনলাইন সেবা এখন আপনার হাতেই</h2>
+<p>জন্ম নিবন্ধন, জাতীয় পরিচয়পত্র ও ভূমি সেবা সহজেই গ্রহণ করুন।</p>
+<a href="#services">সেবাসমূহ দেখুন</a>
+</section>
+
+<div class="container">
+
+<h2 class="section-title" id="services">
+আমাদের সেবাসমূহ
+</h2>
+
+<div id="serviceList" class="services">
+<p>সার্ভিস লোড হচ্ছে...</p>
+</div>
+
+<section id="about">
+<h2>আমাদের সম্পর্কে</h2>
+<p>বিভিন্ন অনলাইন সেবা ও আবেদন সংক্রান্ত সহায়তার জন্য আমাদের প্ল্যাটফর্ম।</p>
+</section>
+
+<section id="contact">
+<h2>যোগাযোগ</h2>
+<p>সেবা গ্রহণের জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 JonmonibondhonVuminidseba.com</p>
+<p>সকল স্বত্ব সংরক্ষিত</p>
+</footer>
+
+<script>
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "Ysb_publishable_DC4_PoFkyaZtWCrwlt4RBQ_Q8cU2kLc";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadServices() {
+
+  const list = document.getElementById("serviceList");
+
+  try {
+
+    const { data, error } = await db
+      .from("services")
+      .select("id,name,price,description")
+      .eq("is_active", true)
+      .order("id", { ascending: true });
+
+    if (error) throw error;
+
+    list.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      list.textContent = "কোনো সার্ভিস পাওয়া যায়নি।";
+      return;
+    }
+
+    data.forEach(service => {
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = service.name;
+
+      const desc = document.createElement("p");
+      desc.textContent = service.description || "বিস্তারিত জানতে যোগাযোগ করুন।";
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = "মূল্য: ৳" + Number(service.price || 0).toLocaleString("bn-BD");
+
+      card.append(title, desc, price);
+      list.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error(error);
+    list.textContent = "সার্ভিস লোড করা যাচ্ছে না। সংযোগ পরীক্ষা করুন।";
+
+  }
+}
+
+loadServices();
+
+</script>
+
+</body>
+</html>
