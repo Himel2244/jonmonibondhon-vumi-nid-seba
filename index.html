@@ -1,4 +1,3 @@
-index.html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -147,19 +146,24 @@ footer {
 
 <script>
 
-const SUPABASE_URL = "https://ihbgbthciuigbjagrmbb.supabase.co/";
-const SUPABASE_KEY = "Ysb_publishable_DC4_PoFkyaZtWCrwlt4RBQ_Q8cU2kLc";
+const SUPABASE_URL = "https://ihbgbthciuigbjagrmbb.supabase.co";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const SUPABASE_KEY = "sb_publishable_DC4_PoFkyaZtWCrwlt4RBQ_Q8cU2kLc";
+
+const list = document.getElementById("serviceList");
 
 async function loadServices() {
 
-  const list = document.getElementById("serviceList");
-
   try {
+
+    if (!window.supabase) {
+      throw new Error("Supabase লাইব্রেরি লোড হয়নি।");
+    }
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
     const { data, error } = await db
       .from("services")
@@ -167,11 +171,10 @@ async function loadServices() {
       .eq("is_active", true)
       .order("id", { ascending: true });
 
-   if (error) {
-  console.error("Supabase Error:", error);
-  list.textContent = "সমস্যা: " + error.message;
-  return;
-}
+    if (error) {
+      console.error("Supabase Error:", error);
+      throw error;
+    }
 
     list.innerHTML = "";
 
@@ -202,8 +205,9 @@ async function loadServices() {
 
   } catch (error) {
 
-    console.error(error);
-    list.textContent = "সার্ভিস লোড করা যাচ্ছে না। সংযোগ পরীক্ষা করুন।";
+    console.error("Service Loading Error:", error);
+
+    list.textContent = "সমস্যা: " + (error.message || "সার্ভিস লোড করা যাচ্ছে না।");
 
   }
 }
